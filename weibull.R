@@ -71,8 +71,8 @@ weib.limit <- function(x, k=NULL, upper=FALSE, alpha=0.05){
     }
     # Wrappers for parts of the calculation
     lam <- function(i, j, v){
-        std <- function(x,y) (gamma(2*v+x) * gamma(v+y)) / (gamma(v+x) * gamma(y))
-        inv <- function(x,y) (gamma(2*v+y) * gamma(v+x)) / (gamma(v+y) * gamma(x))
+        std <- function(x,y) exp(lgamma(2*v+x) + lgamma(v+y) - lgamma(v+x) - lgamma(y))
+        inv <- function(x,y) exp(lgamma(2*v+y) + lgamma(v+x) - lgamma(v+y) - lgamma(x))
         return(ifelse(j <= i, std(i,j), inv(i,j)))
     }
     weights <- function(x){
@@ -132,8 +132,8 @@ weib.limit.bootstrap <- function(x, k=NULL, n=1000, max.iter=10, upper=FALSE){
     }
     # Wrappers for parts of the calculation
     lam <- function(i, j, v){
-        std <- function(x,y) (gamma(2*v+x) * gamma(v+y)) / (gamma(v+x) * gamma(y))
-        inv <- function(x,y) (gamma(2*v+y) * gamma(v+x)) / (gamma(v+y) * gamma(x))
+        std <- function(x,y) exp(lgamma(2*v+x) + lgamma(v+y) - lgamma(v+x) - lgamma(y))
+        inv <- function(x,y) exp(lgamma(2*v+y) + lgamma(v+x) - lgamma(v+y) - lgamma(x))
         return(ifelse(j <= i, std(i,j), inv(i,j)))
     }
     weights <- function(x){
