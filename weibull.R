@@ -79,8 +79,10 @@ weib.limit <- function(x, k=NULL, upper=FALSE, alpha=0.05){
         k <- length(x)
         v <- v.hat(x)
         lam.mat <- outer(seq_along(x), seq_along(x), lam, v)
-        e <- matrix(rep(1,k), ncol=1)
-        alpha <- as.vector(solve(t(e) %*% solve(lam.mat) %*% e)) * as.vector(solve(lam.mat) %*% e)
+        U = chol(lam.mat)
+        U_inv = solve(U)
+        alpha <- solve(U, colSums(U_inv)) / sum(colSums(U_inv)^2)
+        
         return(alpha)
     }
     v.hat <- function(x){
@@ -140,8 +142,9 @@ weib.limit.bootstrap <- function(x, k=NULL, n=1000, max.iter=10, upper=FALSE){
         k <- length(x)
         v <- v.hat(x)
         lam.mat <- outer(seq_along(x), seq_along(x), lam, v)
-        e <- matrix(rep(1,k), ncol=1)
-        alpha <- as.vector(solve(t(e) %*% solve(lam.mat) %*% e)) * as.vector(solve(lam.mat) %*% e)
+        U = chol(lam.mat)
+        U_inv = solve(U)
+        alpha <- solve(U, colSums(U_inv)) / sum(colSums(U_inv)^2)
         return(alpha)
     }
     v.hat <- function(x){
